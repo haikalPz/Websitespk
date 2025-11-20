@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPK Pemilihan Siswa Berprestasi - SD Negeri Pondok Bahar 5</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://i.ibb.co.com/201gq4yy/foto-pondoh-bahar-4.webp" alt="Logo SDN Pondok Bahar 5" width="40" height="height:auto">
+            </a>
+    
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#input">Input Data</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#weights">Bobot Kriteria</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#saw">Metode SAW</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#topsis">Metode TOPSIS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#results">Hasil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#documentation">Dokumentasi</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container text-center">
+            <h1>Sistem Pendukung Keputusan Pemilihan Siswa Berprestasi</h1>
+            <p class="lead">Menggunakan Metode SAW & TOPSIS – SD Negeri Pondok Bahar 5</p>
+            <p>Website ini digunakan untuk membantu sekolah dalam menilai dan menentukan siswa berprestasi berdasarkan nilai Penilaian Tengah Semester (PTS) dengan metode SAW dan TOPSIS.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <ul class="nav nav-pills nav-fill" id="mainTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-pane" type="button" role="tab" aria-controls="home-pane" aria-selected="true">
+                            <i class="bi bi-house-door me-2"></i>Beranda
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="input-tab" data-bs-toggle="tab" data-bs-target="#input-pane" type="button" role="tab" aria-controls="input-pane" aria-selected="false">
+                            <i class="bi bi-pencil-square me-2"></i>Input Data Nilai
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="weights-tab" data-bs-toggle="tab" data-bs-target="#weights-pane" type="button" role="tab" aria-controls="weights-pane" aria-selected="false">
+                            <i class="bi bi-sliders me-2"></i>Bobot Kriteria
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="saw-tab" data-bs-toggle="tab" data-bs-target="#saw-pane" type="button" role="tab" aria-controls="saw-pane" aria-selected="false">
+                            <i class="bi bi-calculator me-2"></i>Perhitungan SAW
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="topsis-tab" data-bs-toggle="tab" data-bs-target="#topsis-pane" type="button" role="tab" aria-controls="topsis-pane" aria-selected="false">
+                            <i class="bi bi-graph-up me-2"></i>Perhitungan TOPSIS
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="results-tab" data-bs-toggle="tab" data-bs-target="#results-pane" type="button" role="tab" aria-controls="results-pane" aria-selected="false">
+                            <i class="bi bi-trophy me-2"></i>Hasil Akhir & Ranking
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="documentation-tab" data-bs-toggle="tab" data-bs-target="#documentation-pane" type="button" role="tab" aria-controls="documentation-pane" aria-selected="false">
+                            <i class="bi bi-book me-2"></i>Dokumentasi
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="mainTabContent">
+            <!-- Home Tab -->
+            <div class="tab-pane fade show active" id="home-pane" role="tabpanel" aria-labelledby="home-tab">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card feature-card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-pencil-square feature-icon"></i>
+                                <h5 class="card-title">Input Data Nilai</h5>
+                                <p class="card-text">Masukkan data nilai siswa untuk semua mata pelajaran yang akan dinilai.</p>
+                                <button class="btn btn-primary" onclick="switchTab('input')">Input Data</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card feature-card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-sliders feature-icon"></i>
+                                <h5 class="card-title">Atur Bobot Kriteria</h5>
+                                <p class="card-text">Tentukan bobot untuk setiap mata pelajaran sesuai tingkat kepentingannya.</p>
+                                <button class="btn btn-primary" onclick="switchTab('weights')">Atur Bobot</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card feature-card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-calculator feature-icon"></i>
+                                <h5 class="card-title">Hitung Ranking</h5>
+                                <p class="card-text">Lakukan perhitungan menggunakan metode SAW dan TOPSIS.</p>
+                                <button class="btn btn-primary" onclick="switchTab('saw')">Hitung Ranking</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Tentang Sistem Pendukung Keputusan</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Sistem Pendukung Keputusan (SPK) ini dirancang khusus untuk SD Negeri Pondok Bahar 5 dalam rangka menentukan siswa berprestasi berdasarkan nilai Penilaian Tengah Semester (PTS). Sistem ini menggunakan dua metode perhitungan yang terkenal dalam pengambilan keputusan multi-kriteria:</p>
+                                <ul>
+                                    <li><strong>SAW (Simple Additive Weighting)</strong> - Metode yang melakukan penjumlahan terbobot dari rating kinerja pada setiap alternatif.</li>
+                                    <li><strong>TOPSIS (Technique for Order Preference by Similarity to Ideal Solution)</strong> - Metode yang menggunakan prinsip bahwa alternatif terbaik memiliki jarak terpendek dari solusi ideal positif dan jarak terjauh dari solusi ideal negatif.</li>
+                                </ul>
+                                <p>Dengan menggunakan kedua metode ini dan sistem bobot yang fleksibel, diharapkan dapat memberikan hasil yang lebih objektif dan transparan dalam menentukan siswa berprestasi di SD Negeri Pondok Bahar 5.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Data Tab -->
+            <div class="tab-pane fade" id="input-pane" role="tabpanel" aria-labelledby="input-tab">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Input Data Nilai Siswa</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="studentForm">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="studentName" class="form-label">Nama Siswa</label>
+                                            <input type="text" class="form-control" id="studentName" required>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="nilaiAgama" class="form-label">Nilai Agama</label>
+                                            <input type="number" class="form-control" id="nilaiAgama" min="0" max="100" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="nilaiPancasila" class="form-label">Nilai Pancasila</label>
+                                            <input type="number" class="form-control" id="nilaiPancasila" min="0" max="100" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="nilaiBIndonesia" class="form-label">Nilai Bahasa Indonesia</label>
+                                            <input type="number" class="form-control" id="nilaiBIndonesia" min="0" max="100" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="nilaiMatematika" class="form-label">Nilai Matematika</label>
+                                            <input type="number" class="form-control" id="nilaiMatematika" min="0" max="100" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="nilaiIPAS" class="form-label">Nilai IPAS</label>
+                                            <input type="number" class="form-control" id="nilaiIPAS" min="0" max="100" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="nilaiPJOK" class="form-label">Nilai PJOK</label>
+                                            <input type="number" class="form-control" id="nilaiPJOK" min="0" max="100" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="nilaiSeniBudaya" class="form-label">Nilai Seni Budaya Rupa</label>
+                                            <input type="number" class="form-control" id="nilaiSeniBudaya" min="0" max="100" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="nilaiBInggris" class="form-label">Nilai Bahasa Inggris</label>
+                                            <input type="number" class="form-control" id="nilaiBInggris" min="0" max="100" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="nilaiBudiPekerti" class="form-label">Nilai Budi Pekerti</label>
+                                            <input type="number" class="form-control" id="nilaiBudiPekerti" min="0" max="100" required>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                            <i class="bi bi-arrow-clockwise me-2"></i>Reset Form
+                                        </button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-plus-circle me-2"></i>Tambah Data
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Data Siswa (26 Siswa)</h5>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="clearAllData()">
+                                        <i class="bi bi-trash me-1"></i>Hapus Semua
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="loadSampleData()">
+                                        <i class="bi bi-database me-1"></i>Muat Data Contoh
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="studentTable">
+                                        <thead>
+                                            <tr>
+                                                <th>No</th>
+                                                <th>Nama Siswa</th>
+                                                <th>Agama</th>
+                                                <th>Pancasila</th>
+                                                <th>B. Indonesia</th>
+                                                <th>Matematika</th>
+                                                <th>IPAS</th>
+                                                <th>PJOK</th>
+                                                <th>Seni Budaya</th>
+                                                <th>B. Inggris</th>
+                                                <th>Budi Pekerti</th>
+                                                <th>Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="studentTableBody">
+                                            <!-- Data will be populated here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weights Tab -->
+            <div class="tab-pane fade" id="weights-pane" role="tabpanel" aria-labelledby="weights-tab">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Pengaturan Bobot Kriteria</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-info">
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    Bobot kriteria menentukan tingkat kepentingan setiap mata pelajaran dalam perhitungan. Semakin besar bobot, semakin penting mata pelajaran tersebut dalam menentukan ranking siswa.
+                                </div>
+                                
+                                <!-- Current Weights Display -->
+                                <div class="weight-display">
+                                    <h6>Bobot Saat Ini:</h6>
+                                    <div id="currentWeightsDisplay">
+                                        <!-- Will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                                
+                                <!-- Weight Input Form -->
+                                <form id="weightsForm">
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="weightAgama" class="form-label">Bobot Agama</label>
+                                            <div class="weight-input-group">
+                                                <input type="number" class="form-control" id="weightAgama" min="0.1" max="10" step="0.1" value="1" required>
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="weightPancasila" class="form-label">Bobot Pancasila</label>
+                                            <div class="weight-input-group">
+                                                <input type="number" class="form-control" id="weightPancasila" min="0.1" max="10" step="0.1" value="1" required>
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="weightBIndonesia" class="form-label">Bobot Bahasa Indonesia</label>
+                                            <div class="weight-input-group">
+                                                <input type="number" class="form-control" id="weightBIndonesia" min="0.1" max="10" step="0.1" value="1" required>
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="weightMatematika" class="form-label">Bobot Matematika</label>
+                                            <div class="weight-input-group">
+                                                <input type="number" class="form-control" id="weightMatematika" min="0.1" max="10" step="0.1" value="1" required>
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="weightIPAS" class="form-label">Bobot IPAS</label>
+                                            <div class="weight-input-group">
+                                                <input type="number" class="form-control" id="weightIPAS" min="0.1" max="10" step="0.1" value="1" required>
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="weightPJOK" class="form-label">Bobot PJOK</label>
+                                            <div class="weight-input-group">
+                                                <input type="number" class="form-control" id="weightPJOK" min="0.1" max="10" step="0.1" value="1" required>
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="weightSeniBudaya" class="form-label">Bobot Seni Budaya Rupa</label>
+                                            <div class="weight-input-group">
+                                                <input type="number" class="form-control" id="weightSeniBudaya" min="0.1" max="10" step="0.1" value="1" required>
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="weightBInggris" class="form-label">Bobot Bahasa Inggris</label>
+                                            <div class="weight-input-group">
+                                                <input type="number" class="form-control" id="weightBInggris" min="0.1" max="10" step="0.1" value="1" required>
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="weightBudiPekerti" class="form-label">Bobot Budi Pekerti</label>
+                                            <div class="weight-input-group">
+                                                <input type="number" class="form-control" id="weightBudiPekerti" min="0.1" max="10" step="0.1" value="1" required>
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-3">
+                                        <div class="col-md-12">
+                                            <div class="alert alert-warning">
+                                                <i class="bi bi-exclamation-triangle me-2"></i>
+                                                <strong>Catatan:</strong> Bobot akan dinormalisasi secara otomatis sehingga total bobot menjadi 100%. Anda dapat memasukkan nilai relatif untuk setiap kriteria.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between">
+                                        <button type="button" class="btn btn-secondary" onclick="resetWeights()">
+                                            <i class="bi bi-arrow-clockwise me-2"></i>Reset ke Default
+                                        </button>
+                                        <button type="button" class="btn btn-primary" onclick="saveWeights()">
+                                            <i class="bi bi-save me-2"></i>Simpan Bobot
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Preset Weights -->
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Preset Bobot</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Pilih preset bobot yang telah disediakan untuk kebutuhan spesifik:</p>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Akademik</h6>
+                                                <p class="card-text">Lebih menekankan pada mata pelajaran akademik utama</p>
+                                                <button class="btn btn-sm btn-outline-primary w-100" onclick="applyPreset('academic')">
+                                                    <i class="bi bi-book me-1"></i>Terapkan
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Seimbang</h6>
+                                                <p class="card-text">Semua mata pelajaran memiliki bobot yang sama</p>
+                                                <button class="btn btn-sm btn-outline-primary w-100" onclick="applyPreset('balanced')">
+                                                    <i class="bi bi-balance me-1"></i>Terapkan
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Karakter</h6>
+                                                <p class="card-text">Lebih menekankan pada nilai-nilai karakter</p>
+                                                <button class="btn btn-sm btn-outline-primary w-100" onclick="applyPreset('character')">
+                                                    <i class="bi bi-heart me-1"></i>Terapkan
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAW Tab -->
+            <div class="tab-pane fade" id="saw-pane" role="tabpanel" aria-labelledby="saw-tab">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Perhitungan Metode SAW (Simple Additive Weighting)</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-info">
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    Metode SAW (Simple Additive Weighting) adalah metode penjumlahan terbobot. Konsep dasar metode SAW adalah mencari penjumlahan terbobot dari rating kinerja pada setiap alternatif pada semua kriteria.
+                                </div>
+                                
+                                <!-- Display current weights being used -->
+                                <div class="weight-display mb-3">
+                                    <h6>Bobot yang Digunakan:</h6>
+                                    <div id="sawWeightsDisplay">
+                                        <!-- Will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <button class="btn btn-primary" onclick="calculateSAW()">
+                                        <i class="bi bi-calculator me-2"></i>Hitung SAW
+                                    </button>
+                                </div>
+                                
+                                <div class="loading-spinner" id="sawLoading">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2">Sedang melakukan perhitungan...</p>
+                                </div>
+                                
+                                <div id="sawResults" style="display: none;">
+                                    <!-- Matriks Keputusan -->
+                                    <div class="mb-4">
+                                        <h6>1. Matriks Keputusan</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm matrix-table" id="sawDecisionMatrix">
+                                                <!-- Will be populated by JavaScript -->
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Normalisasi Matriks -->
+                                    <div class="mb-4">
+                                        <h6>2. Normalisasi Matriks</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm matrix-table" id="sawNormalizedMatrix">
+                                                <!-- Will be populated by JavaScript -->
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Pembobotan -->
+                                    <div class="mb-4">
+                                        <h6>3. Pembobotan Nilai</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm matrix-table" id="sawWeightedMatrix">
+                                                <!-- Will be populated by JavaScript -->
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Skor Akhir dan Ranking -->
+                                    <div class="mb-4">
+                                        <h6>4. Skor Akhir dan Ranking</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm" id="sawFinalRanking">
+                                                <!-- Will be populated by JavaScript -->
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOPSIS Tab -->
+            <div class="tab-pane fade" id="topsis-pane" role="tabpanel" aria-labelledby="topsis-tab">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Perhitungan Metode TOPSIS (Technique for Order Preference by Similarity to Ideal Solution)</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-info">
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    Metode TOPSIS menggunakan prinsip bahwa alternatif terbaik memiliki jarak terpendek dari solusi ideal positif dan jarak terjauh dari solusi ideal negatif.
+                                </div>
+                                
+                                <!-- Display current weights being used -->
+                                <div class="weight-display mb-3">
+                                    <h6>Bobot yang Digunakan:</h6>
+                                    <div id="topsisWeightsDisplay">
+                                        <!-- Will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <button class="btn btn-primary" onclick="calculateTOPSIS()">
+                                        <i class="bi bi-calculator me-2"></i>Hitung TOPSIS
+                                    </button>
+                                </div>
+                                
+                                <div class="loading-spinner" id="topsisLoading">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2">Sedang melakukan perhitungan...</p>
+                                </div>
+                                
+                                <div id="topsisResults" style="display: none;">
+                                    <!-- Matriks Keputusan -->
+                                    <div class="mb-4">
+                                        <h6>1. Matriks Keputusan</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm matrix-table" id="topsisDecisionMatrix">
+                                                <!-- Will be populated by JavaScript -->
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Normalisasi Matriks -->
+                                    <div class="mb-4">
+                                        <h6>2. Normalisasi Matriks</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm matrix-table" id="topsisNormalizedMatrix">
+                                                <!-- Will be populated by JavaScript -->
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Normalisasi Terbobot -->
+                                    <div class="mb-4">
+                                        <h6>3. Normalisasi Terbobot</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm matrix-table" id="topsisWeightedMatrix">
+                                                <!-- Will be populated by JavaScript -->
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Solusi Ideal -->
+                                    <div class="mb-4">
+                                        <h6>4. Solusi Ideal Positif dan Negatif</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm matrix-table" id="topsisIdealSolutions">
+                                                <!-- Will be populated by JavaScript -->
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Jarak Ideal -->
+                                    <div class="mb-4">
+                                        <h6>5. Jarak ke Solusi Ideal</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm" id="topsisDistances">
+                                                <!-- Will be populated by JavaScript -->
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Nilai Preferensi dan Ranking -->
+                                    <div class="mb-4">
+                                        <h6>6. Nilai Preferensi dan Ranking</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm" id="topsisFinalRanking">
+                                                <!-- Will be populated by JavaScript -->
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Tab -->
+            <div class="tab-pane fade" id="results-pane" role="tabpanel" aria-labelledby="results-tab">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Hasil Akhir & Ranking</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <button class="btn btn-primary" onclick="generateFinalResults()">
+                                        <i class="bi bi-bar-chart me-2"></i>Generate Hasil
+                                    </button>
+                                </div>
+                                
+                                <div id="finalResults" style="display: none;">
+                                    <!-- Ranking SAW -->
+                                    <div class="row mb-4">
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h6 class="mb-0">Ranking SAW (Top 10)</h6>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div id="sawRankingList">
+                                                        <!-- Will be populated by JavaScript -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Ranking TOPSIS -->
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h6 class="mb-0">Ranking TOPSIS (Top 10)</h6>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div id="topsisRankingList">
+                                                        <!-- Will be populated by JavaScript -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Grafik Perbandingan -->
+                                    <div class="row mb-4">
+                                        <div class="col-md-12">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h6 class="mb-0">Grafik Perbandingan (Top 10)</h6>
+                                                </div>
+                                                <div class="card-body">
+                                                    <canvas id="comparisonChart" width="400" height="200"></canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Siswa Terbaik -->
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card border-success">
+                                                <div class="card-header bg-success text-white">
+                                                    <h6 class="mb-0">Siswa Terbaik (Metode SAW)</h6>
+                                                </div>
+                                                <div class="card-body" id="bestStudentSAW">
+                                                    <!-- Will be populated by JavaScript -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="card border-success">
+                                                <div class="card-header bg-success text-white">
+                                                    <h6 class="mb-0">Siswa Terbaik (Metode TOPSIS)</h6>
+                                                </div>
+                                                <div class="card-body" id="bestStudentTOPSIS">
+                                                    <!-- Will be populated by JavaScript -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documentation Tab -->
+            <div class="tab-pane fade" id="documentation-pane" role="tabpanel" aria-labelledby="documentation-tab">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Dokumentasi Metode</h5>
+                            </div>
+                            <div class="card-body">
+                                <!-- SAW Documentation -->
+                                <div class="mb-5">
+                                    <h5>Metode SAW (Simple Additive Weighting)</h5>
+                                    <p>Metode SAW adalah metode penjumlahan terbobot yang paling umum digunakan dalam penanganan Multiple Attribute Decision Making (MADM). Konsep dasar metode SAW adalah mencari penjumlahan terbobot dari rating kinerja pada setiap alternatif pada semua kriteria.</p>
+                                    
+                                    <div class="method-step">
+                                        <h6>Langkah-langkah Metode SAW:</h6>
+                                        <ol>
+                                            <li>Menentukan kriteria yang akan digunakan sebagai acuan dalam pengambilan keputusan</li>
+                                            <li>Menentukan bobot untuk setiap kriteria sesuai tingkat kepentingannya</li>
+                                            <li>Menentukan rating kecocokan setiap alternatif pada setiap kriteria</li>
+                                            <li>Membuat matriks keputusan berdasarkan kriteria yang telah ditentukan</li>
+                                            <li>Melakukan normalisasi matriks keputusan dengan rumus:</li>
+                                        </ol>
+                                        <div class="bg-light p-3 rounded mb-3">
+                                            <p><strong>Untuk kriteria benefit (semakin besar semakin baik):</strong></p>
+                                            <img src="Imgrumussawdantopsis/fotosaw1.png" alt="Rumus Normalisasi SAW Benefit" class="img-fluid">
+                                            <p><strong>Untuk kriteria cost (semakin kecil semakin baik):</strong></p>
+                                            <img src="Imgrumussawdantopsis/fotosaw2.png" alt="Rumus Normalisasi SAW Cost" class="img-fluid">
+                                        </div>
+                                        <ol start="6">
+                                            <li>Melakukan perankingan dengan menjumlahkan hasil normalisasi matriks dengan bobot kriteria</li>
+                                            <li>Hasil perankingan akan memberikan alternatif terbaik dengan nilai tertinggi</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                
+                                <!-- TOPSIS Documentation -->
+                                <div class="mb-5">
+                                    <h5>Metode TOPSIS (Technique for Order Preference by Similarity to Ideal Solution)</h5>
+                                    <p>Metode TOPSIS adalah salah satu metode pengambilan keputusan multi-kriteria yang pertama kali dikembangkan oleh Yoon dan Hwang pada tahun 1981. Metode ini menggunakan prinsip bahwa alternatif terbaik memiliki jarak terpendek dari solusi ideal positif dan jarak terjauh dari solusi ideal negatif.</p>
+                                    
+                                    <div class="method-step">
+                                        <h6>Langkah-langkah Metode TOPSIS:</h6>
+                                        <ol>
+                                            <li>Menentukan bobot untuk setiap kriteria sesuai tingkat kepentingannya</li>
+                                            <li>Membuat matriks keputusan yang dinormalisasi</li>
+                                            <li>Membuat matriks keputusan yang ternormalisasi dengan rumus:</li>
+                                        </ol>
+                                        <div class="bg-light p-3 rounded mb-3">
+                                            <img src="Imgrumussawdantopsis/fototopsis1.png" alt="Rumus Normalisasi TOPSIS" class="img-fluid">
+                                        </div>
+                                        <ol start="4">
+                                            <li>Membuat matriks keputusan ternormalisasi terbobot</li>
+                                            <li>Menentukan solusi ideal positif (A+) dan solusi ideal negatif (A-)</li>
+                                            <li>Menghitung jarak antara setiap alternatif dengan solusi ideal positif dan negatif</li>
+                                            <li>Menghitung nilai preferensi untuk setiap alternatif dengan rumus:</li>
+                                        </ol>
+                                        <div class="bg-light p-3 rounded mb-3">
+                                            <img src="Imgrumussawdantopsis/fototopsis2.png" alt="Rumus Nilai Preferensi TOPSIS" class="img-fluid">
+                                        </div>
+                                        <ol start="8">
+                                            <li>Melakukan perankingan berdasarkan nilai preferensi</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                
+                                <!-- SPK Flow -->
+                                <div class="mb-5">
+                                    <h5>Alur Sistem Pendukung Keputusan</h5>
+                                    <div class="method-step">
+                                        <h6>Tahapan SPK Pemilihan Siswa Berprestasi:</h6>
+                                        <ol>
+                                            <li><strong>Input Data Nilai:</strong> Memasukkan data nilai siswa untuk semua mata pelajaran yang akan dinilai.</li>
+                                            <li><strong>Penentuan Bobot:</strong> Memberikan bobot pada setiap kriteria sesuai tingkat kepentingan mata pelajaran.</li>
+                                            <li><strong>Penentuan Kriteria:</strong> Menentukan kriteria penilaian yang digunakan (mata pelajaran).</li>
+                                            <li><strong>Perhitungan SAW:</strong> Melakukan perhitungan menggunakan metode SAW untuk mendapatkan ranking.</li>
+                                            <li><strong>Perhitungan TOPSIS:</strong> Melakukan perhitungan menggunakan metode TOPSIS untuk mendapatkan ranking.</li>
+                                            <li><strong>Perbandingan Hasil:</strong> Membandingkan hasil dari kedua metode untuk menentukan siswa berprestasi.</li>
+                                            <li><strong>Visualisasi Data:</strong> Menampilkan hasil dalam bentuk grafik dan tabel untuk memudahkan analisis.</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="documentation" class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Tentang</h5>
+                    <p>Sistem Pendukung Keputusan Pemilihan Siswa Berprestasi menggunakan Metode SAW & TOPSIS untuk SD Negeri Pondok Bahar 5.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Kontak</h5>
+                    <p><i class="bi bi-geo-alt me-2"></i>SD Negeri Pondok Bahar 5</p>
+                    <p><i class="bi bi-telephone me-2"></i>(021) 1234567</p>
+                    <p><i class="bi bi-envelope me-2"></i>info@sdpondokbahar5.sch.id</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Tim Pengembang</h5>
+                    <p>Sistem ini dikembangkan sebagai bagian dari implementasi Sistem Pendukung Keputusan untuk pendidikan dasar.</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center">
+                <p>&copy; 2023 SD Negeri Pondok Bahar 5. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Edit -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editModalLabel">Edit Data Siswa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editForm">
+                        <input type="hidden" id="editId">
+                        <div class="mb-3">
+                            <label for="editStudentName" class="form-label">Nama Siswa</label>
+                            <input type="text" class="form-control" id="editStudentName" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="editNilaiAgama" class="form-label">Nilai Agama</label>
+                                <input type="number" class="form-control" id="editNilaiAgama" min="0" max="100" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editNilaiPancasila" class="form-label">Nilai Pancasila</label>
+                                <input type="number" class="form-control" id="editNilaiPancasila" min="0" max="100" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editNilaiBIndonesia" class="form-label">Nilai Bahasa Indonesia</label>
+                                <input type="number" class="form-control" id="editNilaiBIndonesia" min="0" max="100" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editNilaiMatematika" class="form-label">Nilai Matematika</label>
+                                <input type="number" class="form-control" id="editNilaiMatematika" min="0" max="100" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editNilaiIPAS" class="form-label">Nilai IPAS</label>
+                                <input type="number" class="form-control" id="editNilaiIPAS" min="0" max="100" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editNilaiPJOK" class="form-label">Nilai PJOK</label>
+                                <input type="number" class="form-control" id="editNilaiPJOK" min="0" max="100" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editNilaiSeniBudaya" class="form-label">Nilai Seni Budaya Rupa</label>
+                                <input type="number" class="form-control" id="editNilaiSeniBudaya" min="0" max="100" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editNilaiBInggris" class="form-label">Nilai Bahasa Inggris</label>
+                                <input type="number" class="form-control" id="editNilaiBInggris" min="0" max="100" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editNilaiBudiPekerti" class="form-label">Nilai Budi Pekerti</label>
+                                <input type="number" class="form-control" id="editNilaiBudiPekerti" min="0" max="100" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" onclick="updateStudent()">Simpan Perubahan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
